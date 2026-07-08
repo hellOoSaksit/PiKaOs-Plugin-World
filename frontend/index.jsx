@@ -23,11 +23,13 @@ import { World } from './World.jsx';
 
 const renderWorld = (ctx) => <World onAgent={ctx.onAgent} S={ctx.S} can={ctx.can} t={ctx.t} />;
 
+// `icon` names come from Core's design-system set (components/ui/icons.jsx) and stay plain
+// strings — the shell resolves them, so this descriptor never imports Core.
 export default {
   id: 'world',
   routes: [
-    { id: 'world', meta: { icon: '🌍', title: 'สถานะโลก', en: 'World State' }, render: renderWorld },
-    { id: 'hall',  meta: { icon: '🏰', title: 'ภาพรวมระบบ', en: 'Guild Hall' }, render: renderWorld },
+    { id: 'world', meta: { icon: 'globe', title: 'สถานะโลก', en: 'World State' }, render: renderWorld },
+    { id: 'hall',  meta: { icon: 'dashboard', title: 'ภาพรวมระบบ', en: 'Guild Hall' }, render: renderWorld },
   ],
   // sidebar entry (i18n label resolves from `nav.world`, same as Base items — §11 config-driven).
   // `hall` has no nav item: it's a landing/overview reached from the dashboard + the task-room flow.
@@ -35,7 +37,7 @@ export default {
     {
       group: 'ศูนย์บัญชาการ',
       items: [
-        { id: 'world', icon: '🌍' },
+        { id: 'world', icon: 'globe' },
       ],
     },
   ],
